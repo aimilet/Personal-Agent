@@ -1,0 +1,20 @@
+# 定义 Python 环境、运行依赖和命令入口；uv.lock 固定实际解析版本。
+[project]
+name = "p-ai"
+version = "0.1.0"
+description = "基于计划与 ReAct 的最小 Python Agent Harness"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "httpx>=0.28.1,<0.29",
+    "jsonschema>=4.23,<5",
+    "mcp>=2.3.0,<2.4",
+    "pyyaml>=6.0.3,<7",
+]
+
+[project.scripts]
+p-ai = "p_ai.cli.main:main"
+
+[build-system]
+requires = ["uv_build>=0.11.8,<0.12"]
+build-backend = "uv_build"

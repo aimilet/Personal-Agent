@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "skills": {
+    "directories": [
+      "examples/skills"
+    ],
+    "disabled": []
+  },
+  "mcpServers": {
+    "demo": {
+      "transport": "stdio",
+      "description": "本地算术、核验资料和提示模板示例",
+      "command": "python3",
+      "args": [
+        "-m",
+        "p_ai.examples.mcp_server"
+      ],
+      "cwd": ".",
+      "network": false,
+      "timeout": 30
+    }
+  },
+  "agents": {
+    "enabled": true,
+    "max_agents": 5,
+    "progress_interval_seconds": 300
+  },
+  "conversation": {
+    "auto_recap": true,
+    "recap_idle_seconds": 300,
+    "recap_turns": 3
+  },
+  "tool_runtime": {
+    "max_processes": 4,
+    "max_parallel": 4,
+    "max_calls": 256,
+    "max_jobs": 128,
+    "command_timeout_ms": 120000,
+    "script_enabled": false,
+    "node_path": "/usr/bin/node"
+  }
+}

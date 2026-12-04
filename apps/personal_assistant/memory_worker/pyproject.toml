@@ -1,0 +1,20 @@
+# 图记忆工作进程使用独立锁文件和环境，复用应用契约与 p-ai 模型接口。
+[project]
+name = "personal-assistant-memory-worker"
+version = "0.1.0"
+description = "个人助理的受控 Graphiti 图记忆工作进程"
+requires-python = ">=3.12,<3.13"
+dependencies = ["personal-assistant", "graphiti-core==0.31.2"]
+
+[project.scripts]
+personal-assistant-memory = "assistant_graph.cli:main"
+
+[tool.uv.sources]
+personal-assistant = { path = "..", editable = true }
+
+[build-system]
+requires = ["uv_build>=0.11.8,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "assistant_graph"

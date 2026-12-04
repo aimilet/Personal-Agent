@@ -1,0 +1,37 @@
+# Python 与构建产物
+.venv/
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 本地配置、密钥与敏感文件
+.env
+.env.*
+!.env.example
+config.json
+assistant.json
+graph.json
+extensions.json
+extensions.local.json
+*.key
+*.pem
+*.p12
+*.pfx
+*.txt
+
+# 运行期状态与日志
+.p-ai/
+*.jsonl
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.log
+
+# 系统临时文件
+.DS_Store

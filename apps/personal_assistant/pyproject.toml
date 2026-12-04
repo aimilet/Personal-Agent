@@ -1,0 +1,19 @@
+# 独立个人助理应用，通过本地源码依赖复用 p-ai；不向 Harness 注入业务状态。
+[project]
+name = "personal-assistant"
+version = "0.1.0"
+description = "具有持久记忆、短建议和反馈闭环的单用户个人助理"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = ["p-ai"]
+
+[project.scripts]
+personal-assistant = "personal_assistant.cli:main"
+personal-assistant-mail-mcp = "personal_assistant.connectors.server:main"
+
+[tool.uv.sources]
+p-ai = { path = "../..", editable = true }
+
+[build-system]
+requires = ["uv_build>=0.11.8,<0.12"]
+build-backend = "uv_build"
